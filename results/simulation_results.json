@@ -1,0 +1,102 @@
+{
+  "metrics": {
+    "namespace_reduction": 0.9994,
+    "avg_batch_size_mb": 82.24321174621582,
+    "storage_efficiency": 0.4436405475630085,
+    "query_performance_gain": 92.2028881429986,
+    "avg_similarity_score": 1.1958416861316372,
+    "pattern_consistency": 0.0,
+    "wasted_space_gb": 0.2681061811745167,
+    "total_size_gb": 0.4818938188254833,
+    "batch_count": 6,
+    "file_count": 10000,
+    "baseline_comparison": {
+      "no_merging": {
+        "namespace_entries": 10000,
+        "batch_count": 10000,
+        "avg_batch_size_mb": 0.04934592704772949
+      },
+      "size_based_merging": {
+        "namespace_entries": 4,
+        "batch_count": 4,
+        "avg_batch_size_mb": 123.36481761932373
+      },
+      "time_based_merging": {
+        "namespace_entries": 721,
+        "batch_count": 721,
+        "avg_batch_size_mb": 0.6844095290947225
+      },
+      "directory_based_merging": {
+        "namespace_entries": 721,
+        "batch_count": 721,
+        "avg_batch_size_mb": 0.6844095290947225
+      },
+      "hdfs_tiermerge": {
+        "namespace_entries": 6,
+        "batch_count": 6,
+        "avg_batch_size_mb": 82.24321174621582
+      }
+    },
+    "model_train_accuracy": 0.970375,
+    "model_accuracy": 0.9575,
+    "model_precision": 0.9496708951064479,
+    "model_recall": 0.9539268216024186,
+    "model_f1": 0.9517181853542903,
+    "model_test_samples": 2000
+  },
+  "tiering_results": {
+    "total_cost_unoptimized": 0.048189381882548336,
+    "total_cost_optimized": 0.09637876376509667,
+    "cost_savings": -0.048189381882548336,
+    "savings_percentage": -100.0,
+    "tier_placements": {
+      "nvme": [
+        "batch_0_hot",
+        "batch_0_warm",
+        "batch_0_warm",
+        "batch_0_cold",
+        "batch_0_cold",
+        "batch_0_cold"
+      ]
+    },
+    "tier_utilization": {
+      "nvme": 0.4818938188254833,
+      "ssd": 0.0,
+      "hdd": 0.0
+    }
+  },
+  "simulation_stats": {
+    "files_generated": 10000,
+    "batches_created": 6,
+    "simulation_time": 23.54824471473694
+  },
+  "ml_feature_importance": {
+    "size_log": 0.008593287058003687,
+    "size_category": 0.0017360357579418713,
+    "file_type_encoded": 0.00319390731150516,
+    "time_since_creation": 0.3462003338096058,
+    "hour_of_day_created": 0.010079703700835203,
+    "day_of_week_created": 0.03568723691775903,
+    "directory_depth": 0.0,
+    "sensor_type_encoded": 0.0,
+    "app_type_encoded": 0.003096218984117326,
+    "access_count": 0.056389422087692674,
+    "access_frequency": 0.16895766438401388,
+    "recency_hours": 0.0606160774434951,
+    "mean_access_interval": 0.10807377795502078,
+    "std_access_interval": 0.0401462442037497,
+    "access_interval_cv": 0.028565564881993633,
+    "burstiness": 0.012650548377188531,
+    "hourly_pattern": 0.013792658752008543,
+    "weekly_pattern": 0.03771930195872999,
+    "access_type_ratio_read": 0.003453139721994978,
+    "access_type_ratio_scan": 0.009188286307410259,
+    "unique_users": 0.04339729434312273,
+    "query_cooccurrence": 9.473007102489855e-05,
+    "size_bytes": 0.00836856597278616,
+    "directory_path": 0.0,
+    "file_type": 0.0,
+    "source_app": 0.0,
+    "sensor_id": 0.0
+  }
+}

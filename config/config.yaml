@@ -1,0 +1,57 @@
+# HDFS-TierMerge Configuration
+project:
+  name: "HDFS-TierMerge"
+  version: "1.0.0"
+
+simulation:
+  total_files: 1000000
+  file_size_range: [1024, 102400]  # 1KB to 100KB
+  hot_files_ratio: 0.10  # 10% hot files
+  warm_files_ratio: 0.30  # 30% warm files
+  cold_files_ratio: 0.60  # 60% cold files
+  time_periods: 30  # Simulate 30 days
+  partitions: ["year", "month", "day", "hour"]
+  
+storage_tiers:
+  nvme:
+    name: "NVMe_SSD"
+    cost_per_gb: 0.20
+    iops: 100000
+    latency_ms: 0.1
+  ssd:
+    name: "SATA_SSD"
+    cost_per_gb: 0.10
+    iops: 50000
+    latency_ms: 0.5
+  hdd:
+    name: "HDD"
+    cost_per_gb: 0.03
+    iops: 200
+    latency_ms: 10
+
+ml_model:
+  type: "random_forest"  # or "xgboost", "lightgbm"
+  n_estimators: 100
+  max_depth: 10
+  learning_rate: 0.1
+  train_test_split: 0.8
+  update_frequency: 24  # Retrain every 24 hours (simulated)
+  
+batching:
+  target_batch_size_mb: 128  # Target merged file size
+  max_files_per_batch: 1000
+  min_similarity_score: 0.7  # For content-based grouping
+  access_correlation_threshold: 0.8
+  
+evaluation:
+  metrics:
+    - "namespace_reduction"
+    - "query_performance_gain"
+    - "storage_cost_saving"
+    - "batching_overhead"
+    - "model_accuracy"
+  baseline_comparisons:
+    - "no_merging"
+    - "size_based_merging"
+    - "time_based_merging"
+    - "directory_based_merging"
